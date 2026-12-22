@@ -51,7 +51,7 @@ so.observe($('sealbox'));
 const f=$('cf'),ok=$('ok');
 const TO='agmf1@fahadkgroup.com.sa';
 /* Web3Forms access key for agmf1@fahadkgroup.com.sa — paste it between the quotes. Leave empty to use FormSubmit. */
-const W3F_KEY='';
+const W3F_KEY='4bbb1590-383b-46b8-9c59-18cb44e9b30f';
 f.addEventListener('input',e=>{const m={cName:'eName',cPurpose:'ePurpose',cContact:'eContact'}[e.target.id];if(m)$(m).textContent=''});
 f.addEventListener('submit',async e=>{
  e.preventDefault();ok.className='';ok.textContent='';
