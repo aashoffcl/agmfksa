@@ -19,6 +19,38 @@ function stackedHX(){const g=new THREE.Group();const a=hx(),b=hx();b.position.y=
   const bp=new THREE.Mesh(new THREE.BoxGeometry(.7,.08,2.8),yel);bp.position.set(x,-1.66,0);g.add(bp)}
  for(const x of[1,5.3]){const l=new THREE.Mesh(new THREE.BoxGeometry(.32,.3,.06),yel);l.position.set(x,4.05,0);g.add(l)}
  g.position.set(-2.9,-.6,0);return g}
+/* Saddle-mounted shell & tube exchanger (TEMA AET), proportions from an AGMF GA drawing */
+function hxSaddle(){const g=new THREE.Group();const R=.84,RF=.96,CL=0;
+ const white=M(0xF3F5F7,.15,.45),grey=M(0xC9D1D9,.3,.4),nut=M(0x1B2433,.5,.4),blue=M(0x1736E8,.2,.45);
+ const X=(m,x)=>{m.rotation.z=-Math.PI/2;m.position.x=x;return m};
+ const tube=(r,l,mat,seg=72)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,l,seg),mat);m.castShadow=true;m.receiveShadow=true;return m};
+ const ring=(ro,ri,h,mat)=>{const p=[new THREE.Vector2(ri,-h/2),new THREE.Vector2(ro,-h/2),new THREE.Vector2(ro,h/2),new THREE.Vector2(ri,h/2),new THREE.Vector2(ri,-h/2)];const m=new THREE.Mesh(new THREE.LatheGeometry(p,72),mat);m.castShadow=true;return m};
+ const nuts=(n,rb,ys,nr,mat)=>{const im=new THREE.InstancedMesh(new THREE.CylinderGeometry(nr,nr,nr*1.1,6),mat,n*ys.length);const o=new THREE.Object3D();let k=0;for(let i=0;i<n;i++){const a=(i+.5)/n*Math.PI*2;for(const y of ys){o.position.set(Math.cos(a)*rb,y,Math.sin(a)*rb);o.rotation.set(0,-a,0);o.updateMatrix();im.setMatrixAt(k++,o.matrix)}}return im};
+ const flange=(x,t)=>{const f=new THREE.Group();f.add(ring(RF,R-.02,t,grey));f.add(nuts(40,R+.06,[-t/2-.02,t/2+.02],.032,nut));X(f,x);g.add(f)};
+ // shell, channel, cover, head
+ g.add(X(tube(R,6.97,white),4.825));g.add(X(tube(R,.85,white),.655));g.add(X(tube(R,.33,white),8.715));
+ [[.17,.12],[1.135,.11],[1.285,.11],[8.37,.12],[8.49,.12]].forEach(([x,t])=>flange(x,t));
+ const ts=ring(RF*.985,R-.05,.04,M(0xB9C2CB,.5,.35));X(ts,1.21);g.add(ts);
+ const cov=new THREE.Group();cov.add(tube(RF,.11,white,72));cov.add(nuts(40,R+.06,[-.075],.032,nut));X(cov,.055);g.add(cov);
+ const hp=[];for(let i=0;i<=24;i++){const a=i/24*Math.PI/2;hp.push(new THREE.Vector2(Math.cos(a)*R+1e-4,Math.sin(a)*.42))}
+ const hd=new THREE.Mesh(new THREE.LatheGeometry(hp,72),white);hd.castShadow=true;X(hd,8.88);g.add(hd);
+ // nozzles
+ const noz=(x,side,r,len,nb)=>{const n=new THREE.Group();const fr=r+Math.min(.1,Math.max(.04,r*.38)),ft=Math.max(.035,r*.22);
+  const neck=tube(r,len,white,28);neck.position.y=len/2;n.add(neck);const f=ring(fr,r*.9,ft,grey);f.position.y=len;n.add(f);
+  const bl=tube(fr,ft*.9,white,32);bl.position.y=len+ft*.95;n.add(bl);const nn=nuts(nb,r*.9+(fr-r*.9)*.55,[len+ft*1.45],Math.min(.03,(fr-r*.9)*.22),nut);n.add(nn);
+  n.position.set(x,side*(R-.02),0);if(side<0)n.rotation.x=Math.PI;g.add(n)};
+ noz(.73,1,.162,.3,12);noz(.73,-1,.162,.26,12);noz(7.6,1,.305,.3,20);noz(1.745,-1,.229,.26,16);noz(.37,1,.03,.3,4);noz(8.7,1,.03,.3,4);
+ // saddles
+ const sad=x=>{const s=new THREE.Group();const top=-R,base=-1.16,hw=.75;const sh=new THREE.Shape();const a0=Math.asin(hw*.82/R);
+  sh.moveTo(-hw,base+.04);sh.lineTo(hw,base+.04);sh.lineTo(hw*.86,-Math.cos(a0)*R*1.02);sh.absarc(0,0,R*1.02,-Math.PI/2+a0,-Math.PI/2-a0,true);sh.lineTo(-hw,base+.04);
+  const w=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:.024,bevelEnabled:false,curveSegments:32}),white);w.castShadow=true;w.rotation.y=Math.PI/2;w.position.x=-.012;s.add(w);
+  const bp=new THREE.Mesh(new THREE.BoxGeometry(.28,.05,1.55),white);bp.position.y=base+.025;bp.castShadow=true;s.add(bp);
+  for(const z of[-.46,0,.46]){const yt=-Math.sqrt(R*R*1.04-z*z);const rb=new THREE.Mesh(new THREE.BoxGeometry(.24,yt-base,.02),white);rb.position.set(0,base+(yt-base)/2,z);s.add(rb)}
+  void top;s.position.x=x;g.add(s)};
+ sad(2.6);sad(6.92);
+ for(const x of[2.17,6.65]){const l=new THREE.Mesh(new THREE.BoxGeometry(.2,.24,.05),blue);l.position.set(x,R+.09,0);g.add(l)}
+ const np=new THREE.Mesh(new THREE.BoxGeometry(.34,.22,.02),M(0xFFC93C,.2,.5));np.position.set(4.4,0,R+.02);g.add(np);
+ g.scale.setScalar(.82);g.position.set(-3.81,.2,0);return g}
 function tank(){const g=new THREE.Group();const R=3,H=4.2;
  const sh=cyl(R,H,steel,96);sh.position.y=H/2;g.add(sh);
  for(let i=1;i<5;i++){const r=cyl(R+.02,.05,steelD,96);r.position.y=H*i/5;g.add(r)}
@@ -60,7 +92,7 @@ function viewer(id,build,camPos,fov){
   if(!t0)t0=t;piv.position.y=reduce?0:Math.sin((t-t0)/1400)*.12;r.render(sc,cam);requestAnimationFrame(loop)}
  r.render(sc,cam);
 }
-viewer('c3hx',stackedHX,[0,4.2,15.5],34);
+viewer('c3hx',hxSaddle,[0,3.4,13.5],34);
 viewer('c3tank',tank,[0,4.6,13],36);
 viewer('c3col',column,[0,0.6,16],38);
 }
