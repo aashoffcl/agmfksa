@@ -50,6 +50,8 @@ so.observe($('sealbox'));
 /* contact form */
 const f=$('cf'),ok=$('ok');
 const TO='agmf1@fahadkgroup.com.sa';
+/* Web3Forms access key for agmf1@fahadkgroup.com.sa — paste it between the quotes. Leave empty to use FormSubmit. */
+const W3F_KEY='';
 f.addEventListener('input',e=>{const m={cName:'eName',cPurpose:'ePurpose',cContact:'eContact'}[e.target.id];if(m)$(m).textContent=''});
 f.addEventListener('submit',async e=>{
  e.preventDefault();ok.className='';ok.textContent='';
@@ -62,7 +64,9 @@ f.addEventListener('submit',async e=>{
  const btn=$('sendBtn');btn.disabled=true;btn.textContent='Sending…';
  let sent=false,note='';
  try{
-  const r=await fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({Name:v.name,Purpose:v.purpose,Contact:v.contact,_subject:'AGMF website enquiry — '+v.name,_template:'table',_captcha:'false'})});
+  const r=W3F_KEY
+   ?await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({access_key:W3F_KEY,subject:'AGMF website enquiry — '+v.name,from_name:'AGMF website',Name:v.name,Purpose:v.purpose,Contact:v.contact})})
+   :await fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({Name:v.name,Purpose:v.purpose,Contact:v.contact,_subject:'AGMF website enquiry — '+v.name,_template:'table',_captcha:'false'})});
   const j=await r.json();sent=r.ok&&(j.success===true||j.success==='true');note=String(j.message||'');
   if(!sent)console.warn('FormSubmit:',j);
  }catch(err){sent=false;console.warn('FormSubmit request failed:',err)}
@@ -70,7 +74,7 @@ f.addEventListener('submit',async e=>{
  if(sent){ok.className='s';ok.textContent='Thank you, '+v.name+' — your message has been sent to AGMF. We will get back to you soon.';f.reset();return}
  const msg='Name: '+v.name+'\nPurpose: '+v.purpose+'\nContact: '+v.contact;
  ok.className='f';
- ok.innerHTML=(/activat/i.test(note)?'<b>Form setup pending:</b> an activation email has been sent to '+TO+'. Once someone clicks <b>Activate Form</b> in that email, messages will be delivered automatically.<br><br>':'')+'Your message could not be sent from this page. Please email it to <b>'+TO+'</b>:<pre></pre><button type="button" class="btn b2" id="cp">Copy message</button> <a class="btn b1" id="ml">Open email</a>';
+ ok.innerHTML=(/activat/i.test(note)?'<b>Form setup pending:</b> an activation email has been sent to '+TO+'. Once someone clicks <b>Activate Form</b> in that email, messages will be delivered automatically.<br><br>':'')+(note&&!/activat/i.test(note)?'<small style="opacity:.7">Server said: '+note.replace(/[<>&]/g,'')+'</small><br><br>':'')+'Your message could not be sent from this page. Please email it to <b>'+TO+'</b>:<pre></pre><button type="button" class="btn b2" id="cp">Copy message</button> <a class="btn b1" id="ml">Open email</a>';
  ok.querySelector('pre').textContent=msg;
  $('ml').href='mailto:'+TO+'?subject='+encodeURIComponent('AGMF website enquiry — '+v.name)+'&body='+encodeURIComponent(msg);
  $('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(msg);$('cp').textContent='Copied ✓'}catch(_){$('cp').textContent='Select and copy the text above'}});
