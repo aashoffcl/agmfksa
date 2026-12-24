@@ -14,17 +14,16 @@ const tl='Your journey begins here.';let ti=0;const ty=$('typed');
 (function t(){ty.textContent=tl.slice(0,ti);if(ti++<tl.length)setTimeout(t,ti<2?900:70)})();
 
 /* marquee */
-const items=['Heat exchangers','Pressure vessels','Vent & flare stacks','Flare stacks','Superheaters','Air fin coolers','Shop-fabricated tanks','Site-erected tanks','Silos','Plant piping','Re-tubing & repair'];
-$('mq1').innerHTML=[...items,...items].map(x=>`<span>${esc(x)}</span>`).join('');
+const items=['Heat exchangers','Pressure vessels','Flare / vent stacks','Superheaters','Air fin coolers','Tube bundles','Shop-fabricated tanks','Site-erected tanks','Silos','Piping & structural','Re-tubing & repair'];
+const mqh=items.map((x,i)=>`<span class="it"><b>${String(i+1).padStart(2,'0')}</b>${esc(x)}</span>`).join('');
+$('mq1').innerHTML=mqh+mqh;
 
-/* clients */
-const own=['Saudi Aramco','SABIC','Luberef','Sadara','Petro Rabigh',"Ma'aden",'SEC','SWCC','Saudi Kayan','Tasnee'];
-const epc=['JGC','Hyundai E&C','Samsung E&A','L&T','Tecnimont','Saipem','Techint','CTCI','Petrojet','Doosan Enerbility','Elsewedy Electric'];
-const row=(a,c)=>[...a,...a].map(x=>`<span class="cn ${c}">${esc(x)}</span>`).join('');
-$('cl1').innerHTML=row(own,'o');$('cl2').innerHTML=row(epc,'');
+/* other clients & EPCs: small mentions */
+const also=['Saudi Kayan','Tasnee','SWCC','JGC','Hyundai E&C','Samsung E&A','L&T','Tecnimont','Saipem','Techint','CTCI','Petrojet','Doosan Enerbility','Elsewedy Electric'];
+$('also').outerHTML=also.map(x=>`<span>${esc(x)}</span>`).join('');
 
 /* gallery */
-const G=[['g_superheater_lift','Heavy lift','w'],['g_reheater','Re-heater','w'],['g_column','Column','t'],['g_hoist','Hoisting',''],['g_lift','Lifting','t'],['g_shells','Shells',''],['g_separator','Separator',''],['g_tandem','Tandem lift','t'],['g_bundle','Bundle','w'],['g_head','Skirt','t'],['g_coating','Coating',''],['g_dispatch','Dispatch',''],['g_fab','Fabrication','t'],['g_delivery','Delivery','w'],['g_bolting','Ready to ship',''],['g_rigging','Rigging','t'],['g_finished','Finished',''],['g_coated','Coated','w'],['g_assembly','Assembly',''],['g_transit','Transit',''],['g_pwht','On the road',''],['g_team','Safe hands','w']];
+const G=[['g_superheater_lift','Heavy lift','w'],['g_reheater','Re-heater','w'],['g_column','Vent / flare stack','t'],['g_hoist','Hoisting',''],['g_lift','Lifting','t'],['g_shells','Shells',''],['g_separator','Separator',''],['g_tandem','Tandem lift','t'],['g_bundle','Bundle','w'],['g_head','Skirt','t'],['g_coating','Coating',''],['g_dispatch','Ready for delivery',''],['g_fab','Fabrication','t'],['g_delivery','Delivery','w'],['g_bolting','Ready to ship',''],['g_rigging','Rigging','t'],['g_finished','Finished',''],['g_coated','Coated','w'],['g_assembly','Assembly',''],['g_transit','Transit',''],['g_pwht','On the road',''],['g_team','Safe hands','w']];
 $('gal').innerHTML=G.map((g,i)=>`<button class="gi ${g[2]} rv" data-i="${i}" aria-label="View photo: ${esc(g[1])}"><img loading="lazy" src="images/${g[0]}.jpg" alt="${esc(g[1])}"><span>${esc(g[1])}</span></button>`).join('');
 let li=0;const lb=$('lb');
 const show=i=>{li=(i+G.length)%G.length;$('lbImg').src=`images/${G[li][0]}.jpg`;$('lbImg').alt=G[li][1];$('lbCap').textContent=G[li][1]};
@@ -35,8 +34,9 @@ lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('open')});
 addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')lb.classList.remove('open');if(e.key==='ArrowRight')show(li+1);if(e.key==='ArrowLeft')show(li-1)});
 
 /* products */
-const P=[['p_hx','Shell & tube heat exchangers','Jafurah PKG-1 · Saudi Aramco'],['p_vessel','Pressure vessels, drums & separators','Sadara Chemical'],['g_column','Vent & flare stacks / process columns',''],['p_stack','Flare & thermal oxidizer stacks','Jafurah PKG-1 · Saudi Aramco'],['p_aircooler','Air fin coolers',''],['p_shoptank','Shop-fabricated tanks',''],['p_sitetank','Site-erected tanks',''],['p_silo','Silos',''],['p_piping','Pipelines & plant piping',"Ta'aheel · Jubail"],['g_superheater_lift','Superheaters',''],['g_bundle','Re-tubing, repair & maintenance','Spare tube bundle · Saudi Aramco approved']];
-$('pr').innerHTML=P.map((p,i)=>`<article class="pc rv"><div class="im"><img loading="lazy" class="${p[0]==='p_silo'||p[0]==='p_aircooler'?'fit':''}" src="images/${p[0]}.${p[0]==='p_silo'||p[0]==='p_aircooler'?'png':'jpg'}" alt="${esc(p[1])}"></div><em>${String(i+1).padStart(2,'0')}</em><div class="tx"><h3>${esc(p[1])}</h3>${p[2]?`<small>${esc(p[2])}</small>`:''}</div></article>`).join('')+`<a class="pc pcta rv" href="#contact"><div><b>Something custom?</b><p>Send us your data sheet — we engineer it, build it and stamp it.</p><span class="btn b1" style="background:#fff;color:var(--blue)">Get a quote →</span></div></a>`;
+const P=[['p_hx','Shell & tube heat exchangers','Jafurah PKG-1 · Saudi Aramco'],['p_vessel','Pressure vessels, drums & separators','Sadara Chemical'],['p_stack','Flare stacks','Jafurah PKG-1 · Saudi Aramco'],['g_column','Vent stacks',''],['p_aircooler','Air fin coolers',''],['p_bundle','Tube bundles','New & replacement bundles'],['p_shoptank','Shop-fabricated tanks',''],['p_sitetank','Site-erected tanks','Fixed & floating roof'],['p_silo','Silos',''],['p_piping','Piping & structural',"Ta'aheel · Jubail"],['g_superheater_lift','Superheaters',''],['g_bundle','Re-tubing, repair & maintenance','Saudi Aramco approved']];
+const PNG=new Set([]);
+$('pr').innerHTML=P.map((p,i)=>`<article class="pc rv"><div class="im"><img loading="lazy" class="${PNG.has(p[0])?'fit':''}" src="images/${p[0]}.${PNG.has(p[0])?'png':'jpg'}" alt="${esc(p[1])}"></div><em>${String(i+1).padStart(2,'0')}</em><div class="tx"><h3>${esc(p[1])}</h3>${p[2]?`<small>${esc(p[2])}</small>`:''}</div></article>`).join('')+`<a class="pc pcta rv" href="#contact"><div><b>Something custom?</b><p>Send us your data sheet — we engineer it, build it and stamp it.</p><span class="btn b1" style="background:#fff;color:var(--blue)">Get a quote →</span></div></a>`;
 
 /* reveal + counters + seal */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target)}),{threshold:.12});

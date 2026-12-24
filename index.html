@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arabian Gulf Metal Factory | AGMF</title>
-<meta name="description" content="Arabian Gulf Metal Factory (AGMF), Al-Ahsa, Saudi Arabia. Heat exchangers, pressure vessels, columns, stacks, tanks, superheaters and piping, from engineering to dispatch. ASME U, U2, S, PP, NBBI R and Saudi Aramco 9COM approved.">
+<meta name="description" content="Arabian Gulf Metal Factory (AGMF), Al-Ahsa, Saudi Arabia. Heat exchangers, pressure vessels, flare / vent stacks, shop-fabricated and site-erected tanks, superheaters, piping and structural, from engineering to delivery. ASME U, U2, S, PP, NBBI R and Saudi Aramco 9COM approved.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="images/favicon-32.png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
@@ -34,7 +34,7 @@
    <img class="hlogo" src="images/logo.png" alt="AGMF logo">
    <h1><span>Arabian</span> <span>Gulf</span> <span>Metal</span> <span>Factory</span></h1>
    <p class="tag" id="typed" aria-label="Your journey begins here."></p>
-   <p class="lead">Heat exchangers, pressure vessels, columns, stacks, tanks, superheaters and piping — from engineering to dispatch, built in Al-Ahsa for the Kingdom's energy industry.</p>
+   <p class="lead">Heat exchangers, pressure vessels, flare / vent stacks, shop-fabricated &amp; site-erected tanks, superheaters, piping and structural — from engineering to delivery, built in Al-Ahsa for the Kingdom's energy industry.</p>
    <div class="cta"><a class="btn b1" href="#products">Explore our products →</a><a class="btn b2" href="#film">▶ Watch the films</a></div>
   </div>
   <div class="stage" id="heroStage">
@@ -42,8 +42,9 @@
    <div class="ring" style="inset:-2% 2% 0 0"></div>
    <div class="ring" style="inset:14% 16% 12% 14%;animation-direction:reverse;border-color:rgba(255,201,60,.9)"></div>
    <div class="sunball"></div>
-   <canvas id="c3hx" aria-label="Interactive 3D model of a saddle-mounted shell and tube heat exchanger"></canvas>
-   <span class="cx" style="left:2%;top:12%">ASME VIII Div. 1</span><span class="cx r" style="right:0;top:46%">TEMA AET · on saddles</span><span class="cx" style="left:6%;bottom:16%">Hydrotested ✓</span>
+   <canvas id="c3hx" aria-label="Interactive 3D models of AGMF products, shown one after another"></canvas>
+   <div class="hchip" aria-live="polite"><span id="hidx">01 / 05</span><b id="hlabel">Shell &amp; tube heat exchanger</b></div>
+   <div class="hdots" id="hdots" role="group" aria-label="Choose a product"></div>
    <span class="hint">↻ Drag to rotate</span>
   </div>
  </div>
@@ -51,12 +52,12 @@
   <span class="seal"><i>U</i>ASME U · U2 · S · PP</span>
   <span class="seal y"><i>R</i>NBBI R stamp</span>
   <span class="seal g"><i>✓</i>Saudi Aramco 9COM approved</span>
-  <span class="seal"><i>ISO</i>ISO 9001:2015</span>
+  <span class="seal"><i>ISO</i>9001 · 14001 · 45001</span>
  </div>
 </section>
 
 <!-- ============ MARQUEE ============ -->
-<div class="mq" aria-hidden="true"><div id="mq1"></div></div>
+<div class="mq" aria-hidden="true"><span class="mqlab">What we build</span><div class="mqt"><div id="mq1"></div></div></div>
 
 <!-- ============ ABOUT ============ -->
 <section id="about">
@@ -65,7 +66,7 @@
    <div class="rv">
     <span class="kick">Who we are</span>
     <h2>Code-stamped. Certified. Built to last.</h2>
-    <p class="lead">Arabian Gulf Metal Factory (AGMF) is a heavy engineering company in Al-Ahsa, Saudi Arabia. We design, fabricate, test and deliver static equipment for the Kingdom's oil &amp; gas, petrochemical, power and process industries — from engineering to dispatch, under one roof.</p>
+    <p class="lead">Arabian Gulf Metal Factory (AGMF) is a heavy engineering company in Al-Ahsa, Saudi Arabia. We design, fabricate, test and deliver static equipment for the Kingdom's oil &amp; gas, petrochemical, power and process industries — from engineering to delivery, under one roof.</p>
     <p class="since">Since <b>2007</b> · <b>23,000 m²</b> site in Al-Ahsa Industrial City · <b>8,200 m²</b> covered workshop · <b>4</b> production bays with overhead cranes</p>
     <div class="sect"><span>Oil &amp; gas</span><span>Chemical &amp; petrochemical</span><span>Power generation</span></div>
     <div class="stats">
@@ -91,7 +92,7 @@
    <div class="rv">
     <span class="kick">Engineering</span>
     <h2>Everything starts here.</h2>
-    <p class="elead">Every job begins on our engineers' screens — sized, checked and drawn in-house before a single plate is cut.</p>
+    <p class="elead">Every job begins on our engineers' screens — designed, checked and drawn in-house before a single plate is cut.</p>
     <div class="el">
      <div><small>CODE</small><b>ASME VIII Div. 1 &amp; 2</b></div>
      <div><small>HX</small><b>TEMA shell &amp; tube</b></div>
@@ -102,10 +103,11 @@
    <div class="eloop rv"><video src="eng_loop.mp4" poster="images/eng_loop.jpg" autoplay muted loop playsinline aria-label="A GA drawing turning into a 3D heat exchanger model"></video><span class="tagv">GA drawing → 3D model</span></div>
   </div>
   <div class="caps">
-   <article class="rv"><img src="images/cap_thermal.jpg" alt="Heat exchanger cutaway coloured by temperature" loading="lazy"><div><small>01</small><h3>Thermal design</h3><p>Exchanger sizing and rating — duty, passes, pressure drop.</p></div></article>
-   <article class="rv"><img src="images/cap_vibration.jpg" alt="Tube spans between baffles showing an exaggerated vibration mode" loading="lazy"><div><small>02</small><h3>Vibration analysis</h3><p>Flow-induced tube vibration checked against baffle spacing.</p></div></article>
-   <article class="rv"><img src="images/cap_fea.jpg" alt="Finite element stress plot of a shell at its saddle support" loading="lazy"><div><small>03</small><h3>FEA analysis</h3><p>Local stresses at saddles, nozzles and supports.</p></div></article>
-   <article class="rv"><img src="images/cap_drawing.jpg" alt="Detail of an AGMF general arrangement drawing" loading="lazy"><div><small>04</small><h3>Detail drawings</h3><p>GA, detail and shop drawings, ready for approval.</p></div></article>
+   <article class="rv"><img src="images/cap_mechanical.jpg" alt="Exploded 3D model of a shell and tube heat exchanger" loading="lazy"><div><small>01</small><h3>Mechanical design</h3><p>ASME VIII calculations — shells, heads, nozzles, flanges and supports.</p></div></article>
+   <article class="rv"><img src="images/cap_thermal.jpg" alt="Heat exchanger cutaway coloured by temperature" loading="lazy"><div><small>02</small><h3>Thermal design</h3><p>Exchanger design and rating — duty, passes, pressure drop.</p></div></article>
+   <article class="rv"><img src="images/cap_vibration.jpg" alt="Tube spans between baffles showing an exaggerated vibration mode" loading="lazy"><div><small>03</small><h3>Vibration analysis</h3><p>Flow-induced tube vibration checked against baffle spacing.</p></div></article>
+   <article class="rv"><img src="images/cap_fea.jpg" alt="Finite element stress plot of a shell at its saddle support" loading="lazy"><div><small>04</small><h3>FEA analysis</h3><p>Local stresses at saddles, nozzles and supports.</p></div></article>
+   <article class="rv"><img src="images/cap_drawing.jpg" alt="Detail of an AGMF general arrangement drawing" loading="lazy"><div><small>05</small><h3>Detail drawings</h3><p>GA, detail and shop drawings, ready for approval.</p></div></article>
   </div>
  </div>
 </section>
@@ -116,7 +118,7 @@
   <div class="rv">
    <span class="kick">In 3D · drag to explore</span>
    <h2>Site-erected tanks, built where they stand.</h2>
-   <p>Shell courses, roofs, stairways and nozzles — fabricated in our shop and erected on site, with Aramco-approved tank services after handover.</p>
+   <p>Shell, fixed / floating roofs, stairways and nozzles — fabricated in our shop and erected on site, with Aramco-approved tank services after handover.</p>
   </div>
   <div class="cv"><span class="cx" style="left:4%;top:10%">API 650</span><span class="cx r" style="right:2%;top:58%">Spiral stairway</span><canvas id="c3tank" aria-label="Interactive 3D model of a site-erected storage tank"></canvas><span class="hint">↻ Drag to rotate</span></div>
  </div>
@@ -132,8 +134,7 @@
     <p class="pt">Approved vendor register</p>
     <dl>
      <dt>Vendor</dt><dd>Arabian Gulf Metal Factory</dd>
-     <dt>9COM 6000002528</dt><dd>Shell &amp; tube heat exchangers</dd>
-     <dt>9COM 6000002478</dt><dd>Flare &amp; exhaust stacks</dd>
+     <dt>9COM 6000002528 · 6000002478</dt><dd>Manufacturing of static equipment</dd>
     </dl>
     <div class="sig"><span></span>Status</div>
    </div>
@@ -154,8 +155,8 @@
    <h2>Approved to build. Trusted to deliver.</h2>
    <p class="lead">AGMF is a registered Saudi Aramco vendor for manufacturing and site services — from code-stamped exchangers to on-site tank work.</p>
    <div class="com">
-    <div><small>9COM</small><b>6000002528</b><span>Shell &amp; tube heat exchangers</span></div>
-    <div><small>9COM</small><b>6000002478</b><span>Flare &amp; exhaust stacks</span></div>
+    <div><small>9COM</small><b>6000002528</b><span>Manufacturing of static equipment</span></div>
+    <div><small>9COM</small><b>6000002478</b><span>Manufacturing of static equipment</span></div>
    </div>
    <div class="svc"><span>Re-tubing &amp; repair of exchangers</span><span>Site-erected tank service</span><span>General maintenance</span><span>Tank cleaning &amp; repair</span></div>
   </div>
@@ -175,6 +176,8 @@
    <div class="cb y rv"><i>NB</i><b>National Board NB</b><span>Registration authorisation</span></div>
    <div class="cb y rv"><i>R</i><b>National Board R</b><span>Repairs &amp; alterations</span></div>
    <div class="cb g rv"><i>ISO</i><b>ISO 9001:2015</b><span>Quality management</span></div>
+   <div class="cb g rv"><i>ISO</i><b>ISO 14001:2015</b><span>Environmental management</span></div>
+   <div class="cb g rv"><i>ISO</i><b>ISO 45001:2018</b><span>Occupational health &amp; safety</span></div>
    <div class="cb g rv"><i>✓</i><b>Saudi Aramco 9COM</b><span>Approved vendor</span></div>
   </div>
   <p class="cnote rv">The certificates themselves — tap one to view it or download the PDF.</p>
@@ -183,9 +186,10 @@
    <button class="cw rv" data-img="images/certs/asme_u2.jpg" data-pdf="docs/AGMF-certificate-ASME-U2.pdf" data-t="ASME U2"><span class="pp"><img src="images/certs/asme_u2_t.jpg" alt="ASME U2 certificate of AGMF" loading="lazy"></span><b>ASME U2</b><small>Class 1 &amp; 2 pressure vessels</small></button>
    <button class="cw rv" data-img="images/certs/asme_s.jpg" data-pdf="docs/AGMF-certificate-ASME-S.pdf" data-t="ASME S"><span class="pp"><img src="images/certs/asme_s_t.jpg" alt="ASME S certificate of AGMF" loading="lazy"></span><b>ASME S</b><small>Power boilers</small></button>
    <button class="cw rv" data-img="images/certs/asme_pp.jpg" data-pdf="docs/AGMF-certificate-ASME-PP.pdf" data-t="ASME PP"><span class="pp"><img src="images/certs/asme_pp_t.jpg" alt="ASME PP certificate of AGMF" loading="lazy"></span><b>ASME PP</b><small>Pressure piping</small></button>
-   <button class="cw rv" data-img="images/certs/nb.jpg" data-pdf="docs/AGMF-certificate-NB.pdf" data-t="National Board NB"><span class="pp"><img src="images/certs/nb_t.jpg" alt="National Board NB certificate of AGMF" loading="lazy"></span><b>National Board NB</b><small>Authorization to register</small></button>
-   <button class="cw rv" data-img="images/certs/nb_r.jpg" data-pdf="docs/AGMF-certificate-NB-R.pdf" data-t="National Board R"><span class="pp"><img src="images/certs/nb_r_t.jpg" alt="National Board R certificate of AGMF" loading="lazy"></span><b>National Board R</b><small>Repairs &amp; alterations</small></button>
+   <button class="cw rv" data-img="images/certs/nb_r.jpg" data-pdf="docs/AGMF-certificate-NB-R.pdf" data-t="National Board R"><span class="pp"><img src="images/certs/nb_r_t.jpg" alt="National Board R certificate of AGMF" loading="lazy"></span><b>National Board R</b><small>Repairs &amp; alterations · to 2029</small></button>
    <button class="cw rv" data-img="images/certs/iso_9001_2015.jpg" data-pdf="docs/AGMF-certificate-ISO-9001-2015.pdf" data-t="ISO 9001:2015"><span class="pp"><img src="images/certs/iso_9001_2015_t.jpg" alt="ISO 9001:2015 certificate of AGMF" loading="lazy"></span><b>ISO 9001:2015</b><small>Quality management · SGS</small></button>
+   <button class="cw rv" data-img="images/certs/iso_14001_2015.jpg" data-pdf="docs/AGMF-certificate-ISO-14001-2015.pdf" data-t="ISO 14001:2015"><span class="pp"><img src="images/certs/iso_14001_2015_t.jpg" alt="ISO 14001:2015 certificate of AGMF" loading="lazy"></span><b>ISO 14001:2015</b><small>Environmental management · SGS</small></button>
+   <button class="cw rv" data-img="images/certs/iso_45001_2018.jpg" data-pdf="docs/AGMF-certificate-ISO-45001-2018.pdf" data-t="ISO 45001:2018"><span class="pp"><img src="images/certs/iso_45001_2018_t.jpg" alt="ISO 45001:2018 certificate of AGMF" loading="lazy"></span><b>ISO 45001:2018</b><small>Health &amp; safety · SGS</small></button>
   </div>
  </div>
 </section>
@@ -195,11 +199,17 @@
  <div class="wrap">
   <span class="kick rv">Our clients</span>
   <h2 class="rv">Trusted by the Kingdom's energy leaders.</h2>
-  <div class="cltag rv"><span><i></i>Owners &amp; operators</span><span><i class="w"></i>Other EPCs</span></div>
- </div>
- <div class="cl">
-  <div class="crow"><div id="cl1"></div></div>
-  <div class="crow r"><div id="cl2"></div></div>
+  <p class="clsub rv">Owners and operators we build for — directly and through their EPC contractors.</p>
+  <div class="lw">
+   <figure class="lt big rv"><img src="images/logos/aramco.svg" alt="Saudi Aramco" loading="lazy"><figcaption>Saudi Aramco</figcaption></figure>
+   <figure class="lt rv"><img src="images/logos/sabic.png" alt="SABIC" loading="lazy"><figcaption>SABIC</figcaption></figure>
+   <figure class="lt rv"><img src="images/logos/sec.png" alt="Saudi Energy (SEC)" loading="lazy"><figcaption>Saudi Energy · SEC</figcaption></figure>
+   <figure class="lt rv"><img src="images/logos/sadara.png" alt="Sadara Chemical Company" loading="lazy"><figcaption>Sadara Chemical</figcaption></figure>
+   <figure class="lt rv"><img src="images/logos/luberef.png" alt="Luberef" loading="lazy"><figcaption>Luberef</figcaption></figure>
+   <figure class="lt rv"><img src="images/logos/petrorabigh.png" alt="Petro Rabigh" loading="lazy"><figcaption>Petro Rabigh</figcaption></figure>
+   <figure class="lt rv"><img src="images/logos/maaden.png" alt="Ma'aden" loading="lazy"><figcaption>Ma'aden</figcaption></figure>
+  </div>
+  <div class="also rv"><b>Also with</b><span id="also"></span></div>
  </div>
 </section>
 
@@ -208,10 +218,9 @@
  <div class="wrap b3 rev">
   <div class="rv">
    <span class="kick">In 3D · drag to explore</span>
-   <h2>Vent &amp; flare stacks, process columns.</h2>
-   <p>Shells rolled, welded and stacked in sections, with platforms, ladders and nozzles fitted before dispatch.</p>
+   <h2>Flare &amp; vent stacks.</h2>
   </div>
-  <div class="cv"><span class="cx" style="left:8%;top:12%">ASME VIII Div. 1 &amp; 2</span><span class="cx r" style="right:8%;top:62%">Platforms &amp; ladders</span><canvas id="c3col" aria-label="Interactive 3D model of a process column with platforms"></canvas><span class="hint">↻ Drag to rotate</span></div>
+  <div class="cv"><span class="cx" style="left:8%;top:12%">ASME VIII Div. 1 &amp; 2</span><span class="cx r" style="right:8%;top:62%">Platforms &amp; ladders</span><canvas id="c3col" aria-label="Interactive 3D model of a flare stack with platforms"></canvas><span class="hint">↻ Drag to rotate</span></div>
  </div>
 </section>
 
@@ -220,8 +229,7 @@
  <div class="wrap fl">
   <div class="rv">
    <span class="kick">The films</span>
-   <h2>From drawing to dispatch.</h2>
-   <p>Five of our own jobs, rebuilt in 3D from their drawings and shop photos — then shown for real, as they left our yard or stood finished on site.</p>
+   <h2>From engineering to delivery.</h2>
    <div class="ftabs" role="tablist" aria-label="Choose a film"><button role="tab" aria-selected="true" data-v="hx">Heat exchanger</button><button role="tab" aria-selected="false" data-v="vessel">Pressure vessel</button><button role="tab" aria-selected="false" data-v="tank">Storage tank</button><button role="tab" aria-selected="false" data-v="stack">Vent stack</button><button role="tab" aria-selected="false" data-v="superheater">Superheater</button></div>
   </div>
   <div class="vid rv"><video id="filmV" controls preload="metadata" playsinline poster="images/poster_hx.jpg" src="hx.mp4"></video></div>
@@ -232,7 +240,7 @@
 <section id="gallery">
  <div class="wrap">
   <span class="kick rv">Gallery</span>
-  <h2 class="rv">Straight from our yard.</h2>
+  <h2 class="rv">Engineering excellence, in every frame.</h2>
   <div class="gal" id="gal"></div>
  </div>
 <dialog id="cv" aria-label="Certificate viewer"><button class="cx2" id="cvX" aria-label="Close">×</button><img id="cvImg" alt=""><div class="cvb"><b id="cvT"></b><a id="cvPdf" class="btn b1" href="#" target="_blank" rel="noopener" download>Download PDF</a></div></dialog>
@@ -243,12 +251,12 @@
 <section id="products">
  <div class="wrap">
   <div class="ph">
-   <div><span class="kick rv">Our products</span><h2 class="rv">Eleven product lines. One roof.</h2></div>
+   <div><span class="kick rv">Our products</span><h2 class="rv">Twelve product lines. One roof.</h2></div>
    <p class="rv">Static equipment built to ASME, API and client data sheets — in carbon and stainless steel, duplex, super duplex, Monel, nickel alloys and titanium.</p>
   </div>
   <div class="pr" id="pr"></div>
-  <div class="e2d rv" aria-label="From engineering to dispatch">
-   <div><b>01</b>Engineering</div><div><b>02</b>Fabrication</div><div><b>03</b>Inspection &amp; NDT</div><div><b>04</b>Testing &amp; coating</div><div><b>05</b>Dispatch</div>
+  <div class="e2d rv" aria-label="From engineering to delivery">
+   <div><b>01</b>Engineering</div><div><b>02</b>Fabrication</div><div><b>03</b>Inspection &amp; NDT</div><div><b>04</b>Testing &amp; coating</div><div><b>05</b>Delivery</div>
   </div>
  </div>
 </section>

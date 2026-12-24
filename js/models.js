@@ -72,6 +72,89 @@ function column(){const g=new THREE.Group();const R=.85,H=9;
  const lad=new THREE.Mesh(new THREE.BoxGeometry(.06,H-.4,.4),yel);lad.position.set(-R-.25,1.4+H/2,0);g.add(lad);
  for(const [y,a] of [[3,0],[5.6,1.6],[8.6,.4],[2.2,2.6]]){const n=cyl(.15,.6,steelD,20);n.rotation.z=Math.PI/2;n.rotation.y=-a;n.position.set(Math.cos(a)*(R+.25),y,Math.sin(a)*(R+.25));g.add(n);const f2=cyl(.26,.06,bolt,20);f2.rotation.z=Math.PI/2;f2.rotation.y=-a;f2.position.set(Math.cos(a)*(R+.55),y,Math.sin(a)*(R+.55));g.add(f2)}
  g.position.y=-5.4;return g}
+/* Steam superheater: stiffened casing, round-to-square ducts, headers, platform */
+function superheater(){const g=new THREE.Group();const LB=3.6,WD=5,H0=.45,H1=6.55,LT=2.75,RR=1.9,CY=(H0+H1)/2;
+ const silver=M(0xD7DCE1,.45,.35),sd=M(0xB4BCC5,.45,.4),nav=M(0x1D2B4D,0,.9);
+ const box=new THREE.Mesh(new THREE.BoxGeometry(LB,H1-H0,WD),silver);box.position.y=CY;box.castShadow=true;g.add(box);
+ for(let y=H0+.4;y<H1-.1;y+=.55)for(const z of[WD/2+.06,-WD/2-.06]){const b=new THREE.Mesh(new THREE.BoxGeometry(LB,.04,.12),sd);b.position.set(0,y,z);g.add(b)}
+ for(const x of[-LB/2,LB/2,-LB/6,LB/6])for(const z of[WD/2+.1,-WD/2-.1]){const c=new THREE.Mesh(new THREE.BoxGeometry(.3,H1-H0+.4,.2),sd);c.position.set(x,CY,z);g.add(c)}
+ for(const sx of[1,-1]){const N=72,pos=[],idx=[];
+  for(let i=0;i<=N;i++){const a=i/N*Math.PI*2,ca=Math.cos(a),sa=Math.sin(a);const k=Math.min((WD/2)/Math.abs(ca||1e-6),((H1-H0)/2)/Math.abs(sa||1e-6));
+   pos.push(sx*LB/2,CY+sa*k,ca*k,sx*(LB/2+LT),CY+sa*RR,ca*RR)}
+  for(let i=0;i<N;i++){const a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2)}
+  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.setIndex(idx);geo.computeVertexNormals();
+  const m=new THREE.Mesh(geo,silver);m.material=m.material.clone();m.material.side=THREE.DoubleSide;m.castShadow=true;g.add(m);
+  const f=cyl(RR+.22,.12,sd,72);f.rotation.z=Math.PI/2;f.position.set(sx*(LB/2+LT),CY,0);g.add(f);
+  const tp=new THREE.Mesh(new THREE.CircleGeometry(RR+.05,64),nav);tp.rotation.y=sx*Math.PI/2;tp.position.set(sx*(LB/2+LT+.07),CY,0);g.add(tp);
+  const mw=cyl(.5,.25,sd,40);mw.rotation.x=Math.PI/2;mw.position.set(sx*(LB/2+LT*.55),CY-.9,(WD/2+RR)/2);g.add(mw);
+  const mc=cyl(.62,.08,bolt,40);mc.rotation.x=Math.PI/2;mc.position.set(sx*(LB/2+LT*.55),CY-.9,(WD/2+RR)/2+.16);g.add(mc)}
+ for(const x of[-1,1]){const p=cyl(.17,1.1,sd,24);p.position.set(x,H1+.5,1.6);g.add(p);const f=cyl(.32,.08,bolt,24);f.position.set(x,H1+1.05,1.6);g.add(f)}
+ const rail=(x0,x1,z0,z1,y)=>{for(const hh of[.55,1.1]){for(const [ax,az,bx,bz] of [[x0,z0,x1,z0],[x1,z0,x1,z1],[x1,z1,x0,z1],[x0,z1,x0,z0]]){const len=Math.hypot(bx-ax,bz-az);const r=cyl(.035,len,yel,8);r.rotation.z=Math.PI/2;r.rotation.y=-Math.atan2(bz-az,bx-ax);r.position.set((ax+bx)/2,y+hh,(az+bz)/2);g.add(r)}}};
+ rail(-LB/2+.1,LB/2-.1,-WD/2+.1,WD/2-.1,H1);
+ for(const z of[-1.9,1.9]){const sk=new THREE.Mesh(new THREE.BoxGeometry(LB+2*LT-.8,.45,.4),dark);sk.position.set(0,.22,z);g.add(sk)}
+ return g}
+/* Vertical pressure vessel on legs with manway and nozzles */
+function vessel(){const g=new THREE.Group();const R=.9,B=1.6,T=5.2;
+ const w=M(0xF1F3F6,.2,.45);const sh=cyl(R,T-B,w,64);sh.position.y=(B+T)/2;g.add(sh);
+ const hp=[];for(let i=0;i<=24;i++){const a=i/24*Math.PI/2;hp.push(new THREE.Vector2(Math.cos(a)*R+1e-4,Math.sin(a)*R/2))}
+ const ht=new THREE.Mesh(new THREE.LatheGeometry(hp,64),w);ht.position.y=T;g.add(ht);const hb=new THREE.Mesh(new THREE.LatheGeometry(hp,64),w);hb.rotation.x=Math.PI;hb.position.y=B;g.add(hb);
+ for(let i=0;i<4;i++){const a=Math.PI/4+i*Math.PI/2;const l=new THREE.Mesh(new THREE.BoxGeometry(.16,B+.4,.16),steelD);l.position.set(Math.cos(a)*(R+.06),(B+.4)/2,Math.sin(a)*(R+.06));g.add(l);
+  const bp=new THREE.Mesh(new THREE.BoxGeometry(.34,.04,.34),dark);bp.position.set(Math.cos(a)*(R+.06),.02,Math.sin(a)*(R+.06));g.add(bp)}
+ const mw=cyl(.36,.45,w,40);mw.rotation.x=Math.PI/2;mw.position.set(0,2.7,R+.15);g.add(mw);const mf=cyl(.5,.1,bolt,40);mf.rotation.x=Math.PI/2;mf.position.set(0,2.7,R+.42);g.add(mf);
+ const dav=new THREE.Mesh(new THREE.TorusGeometry(.35,.03,8,24,Math.PI),yel);dav.position.set(.42,3.05,R+.25);dav.rotation.y=Math.PI/2;g.add(dav);
+ for(const [y,a,r] of [[4.4,-1.4,.12],[2.2,-1.4,.12],[3.6,2.2,.16],[4.8,1.0,.1]]){const n=cyl(r,.5,w,20);n.rotation.z=Math.PI/2;n.rotation.y=-a;n.position.set(Math.cos(a)*(R+.22),y,Math.sin(a)*(R+.22));g.add(n);const f=cyl(r*1.7,.07,bolt,20);f.rotation.z=Math.PI/2;f.rotation.y=-a;f.position.set(Math.cos(a)*(R+.47),y,Math.sin(a)*(R+.47));g.add(f)}
+ const top=cyl(.12,.5,w,20);top.position.y=T+R/2+.2;g.add(top);const tf=cyl(.22,.07,bolt,20);tf.position.y=T+R/2+.46;g.add(tf);
+ for(const s of[-1,1]){const lug=new THREE.Mesh(new THREE.BoxGeometry(.04,.3,.25),yel);lug.position.set(s*.55,T+.3,0);lug.rotation.z=-s*.5;g.add(lug)}
+ return g}
+/* Flare / vent stack with platforms, ladder cages and flare tip */
+function flareStack(){const g=new THREE.Group();const w=M(0xE3E7EB,.35,.38);
+ const segs=[[1.0,0,5.5],[.85,5.5,9.5],[.6,9.5,13.5]];
+ for(const [r,y0,y1] of segs){const c=cyl(r,y1-y0,w,56);c.position.y=(y0+y1)/2;g.add(c);for(let y=y0+.9;y<y1;y+=1.1){const s=cyl(r+.04,.06,steelD,56);s.position.y=y;g.add(s)}}
+ const cone1=new THREE.Mesh(new THREE.CylinderGeometry(.85,1.0,.6,56),w);cone1.position.y=5.5;g.add(cone1);const cone2=new THREE.Mesh(new THREE.CylinderGeometry(.6,.85,.6,56),w);cone2.position.y=9.5;g.add(cone2);
+ const tip=cyl(.42,1.2,steelD,32);tip.position.y=14.1;g.add(tip);const tipc=cyl(.62,.25,dark,32);tipc.position.y=14.8;g.add(tipc);
+ for(const [y,r] of [[5.2,1.0],[9.2,.85],[13.2,.6]]){const pl=new THREE.Mesh(new THREE.CylinderGeometry(r+.75,r+.75,.08,48,1,false),yel);pl.position.y=y;g.add(pl);
+  for(let i=0;i<16;i++){const a=i/16*Math.PI*2;const p=cyl(.03,.9,yel,6);p.position.set(Math.cos(a)*(r+.72),y+.45,Math.sin(a)*(r+.72));g.add(p)}
+  const hr=new THREE.Mesh(new THREE.TorusGeometry(r+.72,.04,6,64),yel);hr.rotation.x=Math.PI/2;hr.position.y=y+.9;g.add(hr)}
+ for(const dz of[-.22,.22]){const rl=cyl(.035,13,yel,6);rl.position.set(1.12,6.6,dz);g.add(rl)}
+ for(let y=.4;y<13;y+=.35){const rg=cyl(.025,.44,yel,6);rg.rotation.x=Math.PI/2;rg.position.set(1.12,y,0);g.add(rg)}
+ for(let y=2.5;y<13;y+=.9){const hp=new THREE.Mesh(new THREE.TorusGeometry(.36,.025,6,20,Math.PI),yel);hp.rotation.y=Math.PI/2;hp.position.set(1.12,y,0);hp.rotation.z=0;hp.position.x=1.12+.0;g.add(hp)}
+ const base=cyl(1.5,.5,dark,48);base.position.y=-.25;g.add(base);
+ for(const y of[2.4,7.2]){const n=cyl(.18,.6,w,20);n.rotation.x=Math.PI/2;n.position.set(0,y,1.0);g.add(n);const cap=cyl(.28,.12,yel,20);cap.rotation.x=Math.PI/2;cap.position.set(0,y,1.32);g.add(cap)}
+ return g}
+/* hero: every product turns once, then the next one takes the stage */
+function carousel(id,list){
+ const cv=document.getElementById(id);if(!cv)return;
+ let r;try{r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){cv.parentElement.querySelector('.hint')?.remove();return}
+ r.setPixelRatio(Math.min(devicePixelRatio,2));r.shadowMap.enabled=true;r.outputEncoding=THREE.sRGBEncoding;
+ const sc=new THREE.Scene();sc.add(new THREE.HemisphereLight(0xffffff,0x9fb4cc,.85));
+ const d=new THREE.DirectionalLight(0xffffff,.95);d.position.set(-6,12,9);sc.add(d);const d2=new THREE.DirectionalLight(0xfff1cc,.35);d2.position.set(8,3,-6);sc.add(d2);
+ const cam=new THREE.PerspectiveCamera(32,1,.1,100);cam.position.set(0,2.6,14);cam.lookAt(0,0,0);
+ const piv=new THREE.Group();sc.add(piv);
+ const built=list.map(it=>{const o=it.build();const box=new THREE.Box3().setFromObject(o);const c=new THREE.Vector3();box.getCenter(c);const sp=new THREE.Sphere();box.getBoundingSphere(sp);
+  const k=(it.fit||8.2)/(2*sp.radius);const w=new THREE.Group();o.position.sub(c);w.add(o);w.userData.k=k;w.scale.setScalar(k);w.visible=false;piv.add(w);return w});
+ const lab=document.getElementById('hlabel'),idx=document.getElementById('hidx'),dots=document.getElementById('hdots');
+ if(dots)dots.innerHTML=list.map((_,i)=>`<i data-i="${i}"></i>`).join('');
+ let cur=-1,turn=0,phase=1,rotY=-.5,rotX=0,vel=0,drag=false,lx=0,ly=0,vis=false,last=0;const SPEED=.0105;
+ const go=i=>{cur=(i+list.length)%list.length;rotY=-.55;vel=0;built.forEach((w,j)=>w.visible=j===cur);turn=0;phase=0;
+  if(lab){lab.textContent=list[cur].name;lab.parentElement.classList.remove('swap');void lab.offsetWidth;lab.parentElement.classList.add('swap')}
+  if(idx)idx.textContent=String(cur+1).padStart(2,'0')+' / '+String(list.length).padStart(2,'0');
+  if(dots)[...dots.children].forEach((e,j)=>e.classList.toggle('on',j===cur))};
+ go(0);if(dots)dots.addEventListener('click',e=>{const t=e.target.closest('i');if(t)go(+t.dataset.i)});
+ const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+ new ResizeObserver(size).observe(cv);size();
+ cv.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;ly=e.clientY;cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'});
+ cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-lx;vel=dx*.006;rotY+=vel;rotX=Math.max(-.35,Math.min(.45,rotX+(e.clientY-ly)*.004));lx=e.clientX;ly=e.clientY});
+ const up=()=>{drag=false;cv.style.cursor='grab'};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis){last=0;requestAnimationFrame(loop)}}).observe(cv);
+ function loop(t){if(!vis)return;const dt=last?Math.min(50,t-last):16;last=t;
+  if(!drag){vel*=.95;const step=reduce?0:SPEED*dt/16;rotY+=vel+step;turn+=step}
+  phase=Math.min(1,phase+dt/600);
+  const w=built[cur];const e=1-Math.pow(1-phase,3);
+  if(!reduce&&turn>Math.PI*2-.5){const k=Math.min(1,(turn-(Math.PI*2-.5))/.5);w.userData.s=1-k*k;if(k>=1){go(cur+1);}}else w.userData.s=e;
+  const bw=built[cur];bw.scale.setScalar(bw.userData.k*Math.max(.001,bw.userData.s??1));
+  piv.rotation.y=rotY;piv.rotation.x=rotX;piv.position.y=reduce?0:Math.sin(t/1400)*.12;r.render(sc,cam);requestAnimationFrame(loop)}
+ r.render(sc,cam);
+}
 function viewer(id,build,camPos,fov){
  const cv=document.getElementById(id);if(!cv)return;
  let r;try{r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){cv.parentElement.querySelector('.hint')?.remove();return}
@@ -92,8 +175,8 @@ function viewer(id,build,camPos,fov){
   if(!t0)t0=t;piv.position.y=reduce?0:Math.sin((t-t0)/1400)*.12;r.render(sc,cam);requestAnimationFrame(loop)}
  r.render(sc,cam);
 }
-viewer('c3hx',hxSaddle,[0,3.4,13.5],34);
+carousel('c3hx',[{name:'Shell & tube heat exchanger',build:hxSaddle,fit:7.6},{name:'Steam superheater',build:superheater},{name:'Pressure vessel',build:vessel,fit:6.8},{name:'Site-erected storage tank',build:tank},{name:'Flare / vent stack',build:flareStack,fit:7.0}]);
 viewer('c3tank',tank,[0,4.6,13],36);
-viewer('c3col',column,[0,0.6,16],38);
+viewer('c3col',()=>{const g=new THREE.Group();const s=flareStack();s.position.y=-7.3;g.add(s);return g},[0,1.2,24],38);
 }
 }
